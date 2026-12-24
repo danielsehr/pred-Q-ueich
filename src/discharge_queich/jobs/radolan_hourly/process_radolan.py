@@ -167,14 +167,14 @@ def build_precip_timeseries(
     dfs = []
 
     for path in tqdm(file_paths, desc="Processing files"):
-        try:
-            dict_precip = extract_precip_timeseries(file_path=path, catchment=catchment)
+        # try:
+        dict_precip = extract_precip_timeseries(file_path=path, catchment=catchment)
 
-            dfs.append(dict_precip)
+        dfs.append(dict_precip)
 
-        except Exception:
-            logger.exception("Failed to process RADOLAN BIN file %s:", path)
-            continue
+        # except Exception:
+        #     logger.exception("Failed to process RADOLAN BIN file %s:", path)
+        #     continue
 
     # --- Process dataframe ---
     df = pd.DataFrame.from_records(dfs)

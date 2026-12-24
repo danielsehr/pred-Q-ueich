@@ -22,7 +22,7 @@ def decompress_bz2_file(
 
     try:
         with bz2.open(source_path, "rb") as source, open(target_path, "wb") as target:
-                shutil.copyfileobj(source, target)
+            shutil.copyfileobj(source, target)
 
     except OSError:
         logger.exception("Failed to decompress %s", source_path)

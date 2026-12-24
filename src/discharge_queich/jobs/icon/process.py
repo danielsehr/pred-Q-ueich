@@ -130,25 +130,24 @@ def build_precip_timeseries(
                 backend_kwargs={"indexpath": ""},
             )
 
-            precip_crop = clip_to_catchment(
-                dataset=ds, catchment=catchment, crs=clip_crs
-            )
-
-            df_precip = extract_precip_timeseries(
-                precip=precip_crop,
-                run_time=row.run_time,
-                # run_time=row["run_time"]
-            )
-
-            dfs.append(df_precip)
-
-        except Exception:
+        except (OSError, ValueError, EOFError):
             logger.exception("Failed to process ICON GRIB file: %s", row.file_path)
             continue
 
-        finally:
-            if ds is not None:
-                ds.close()
+        precip_crop = clip_to_catchment(dataset=ds, catchment=catchment, crs=clip_crs)
+
+        df_precip = extract_precip_timeseries(
+            precip=precip_crop,
+            run_time=row.run_time,
+            # run_time=row["run_time"]
+        )
+
+        dfs.append(df_precip)
+
+        # This really needs to get checked!
+        # finally:
+        #     if ds is not None:
+        #         ds.close()
 
     if not dfs:
         raise ValueError("No valid precipitation files processed.")
