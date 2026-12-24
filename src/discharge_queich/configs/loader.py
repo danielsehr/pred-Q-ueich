@@ -1,10 +1,10 @@
 import os
 from pathlib import Path
+
 import yaml
 
 from discharge_queich.configs.settings import Settings
 from discharge_queich.utils.logger import logger
-
 
 CONFIG_DIR = Path(__file__).parent / "yaml"
 

@@ -1,21 +1,18 @@
-from pathlib import Path
-
-import requests
-from urllib.parse import urljoin
-from bs4 import BeautifulSoup, Tag
-import pandas as pd
-from datetime import datetime
-
 from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+from urllib.parse import urljoin
 
+import pandas as pd
+import requests
+from bs4 import BeautifulSoup, Tag
 from sqlalchemy import select
+
 from discharge_queich.database.db import SessionLocal
 from discharge_queich.database.models import TempStationFileState
-
 from src.discharge_queich.configs import settings
-from src.discharge_queich.utils.logger import logger
 from src.discharge_queich.jobs.temp.stations import STATIONS
-
+from src.discharge_queich.utils.logger import logger
 
 temp_settings = settings.ingestion.temp
 
@@ -85,7 +82,7 @@ def fetch_temp_metadata(
 
         return pd.DataFrame(rows)
 
-    except requests.RequestException as e:
+    except requests.RequestException:
         logger.exception("Failed to fetch icon metadata from %s", url)
         raise
 
@@ -124,7 +121,7 @@ def get_temp_file_state(url: str | Path) -> TempFileState:
             last_modified=last_modified,
         )
 
-    except requests.RequestException as e:
+    except requests.RequestException:
         logger.exception("Failed to get request header from %s", url)
         raise
 
@@ -186,8 +183,7 @@ def download_temp_file(url: str, file_name: str, output_dir: str) -> None:
             r.raise_for_status()
 
             with open(output_path, "wb") as f:
-                for chunk in r.iter_content(chunk_size=8192):
-                    f.write(chunk)
+                f.writelines(r.iter_content(chunk_size=8192))
 
         logger.info("Saved file to %s", output_path)
 

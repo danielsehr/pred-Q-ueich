@@ -1,12 +1,12 @@
 from pathlib import Path
 from urllib.parse import urljoin
+
+import pandas as pd
 import requests
 from bs4 import BeautifulSoup, Tag
-import pandas as pd
 
 from discharge_queich.configs import settings
 from discharge_queich.utils.logger import logger
-
 
 radolan_settings = settings.ingestion.radolan_hourly
 
@@ -71,7 +71,7 @@ def fetch_radolan_metadata(url: str | Path) -> pd.DataFrame:
 
         return pd.DataFrame(rows)
 
-    except requests.RequestException as e:
+    except requests.RequestException:
         logger.exception("Failed to fetch icon metadata from %s", url)
         raise
 
@@ -107,8 +107,7 @@ def download_radolan_file(root_url: str, file_name: str, output_dir: str) -> Non
             r.raise_for_status()
 
             with open(output_path, "wb") as f:
-                for chunk in r.iter_content(chunk_size=8192):
-                    f.write(chunk)
+                f.writelines(r.iter_content(chunk_size=8192))
 
         logger.info("Saved file to %s", output_path)
 

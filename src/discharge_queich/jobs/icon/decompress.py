@@ -1,10 +1,9 @@
-from pathlib import Path
-import shutil
 import bz2
+import shutil
+from pathlib import Path
 
 from discharge_queich.configs import settings
 from discharge_queich.utils.logger import logger
-
 
 icon_settings = settings.ingestion.icon
 
@@ -22,8 +21,7 @@ def decompress_bz2_file(
     target_path = Path(target_path)
 
     try:
-        with bz2.open(source_path, "rb") as source:
-            with open(target_path, "wb") as target:
+        with bz2.open(source_path, "rb") as source, open(target_path, "wb") as target:
                 shutil.copyfileobj(source, target)
 
     except OSError:

@@ -1,6 +1,6 @@
+import pandas as pd
 import plotly.graph_objects as go
 from plotly.graph_objects import Figure
-import pandas as pd
 
 from discharge_queich.dashboard.plotting.utils import add_empty_bars
 

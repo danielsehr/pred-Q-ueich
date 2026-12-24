@@ -1,8 +1,8 @@
 from pathlib import Path
+
 import pandas as pd
 
 from discharge_queich.configs import settings
-
 
 temp_settings = settings.ingestion.temp_recent
 

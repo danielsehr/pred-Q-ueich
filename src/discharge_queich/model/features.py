@@ -3,7 +3,6 @@ import pandas as pd
 
 from discharge_queich.configs import settings
 
-
 feature_settings = settings.model.features
 
 

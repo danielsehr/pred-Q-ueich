@@ -3,6 +3,7 @@ from unittest.mock import Mock
 import pandas as pd
 import pytest
 import requests
+
 from discharge_queich.jobs.discharge import fetch
 
 

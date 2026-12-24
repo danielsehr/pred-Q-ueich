@@ -1,5 +1,6 @@
-from discharge_queich.configs import settings
 from xgboost import XGBRegressor
+
+from discharge_queich.configs import settings
 
 hparams = settings.model.xgboost
 

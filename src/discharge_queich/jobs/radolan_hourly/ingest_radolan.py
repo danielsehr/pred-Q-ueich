@@ -1,11 +1,11 @@
 from discharge_queich.configs import settings
-from discharge_queich.jobs.radolan_hourly.fetch_radolan import fetch_radolan
-from discharge_queich.jobs.radolan_hourly.process_radolan import build_precip_timeseries
 from discharge_queich.database.queries.radolan_hourly import (
     IngestionResult,
     get_latest_timestamp,
     write_to_db,
 )
+from discharge_queich.jobs.radolan_hourly.fetch_radolan import fetch_radolan
+from discharge_queich.jobs.radolan_hourly.process_radolan import build_precip_timeseries
 
 radolan_settings = settings.ingestion.radolan_hourly
 

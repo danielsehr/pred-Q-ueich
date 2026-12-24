@@ -1,12 +1,12 @@
 from dataclasses import dataclass
-import pandas as pd
 
+import pandas as pd
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.orm import Session
 
-from discharge_queich.utils.logger import logger
 from discharge_queich.database.db import SessionLocal
 from discharge_queich.database.models import Discharge
+from discharge_queich.utils.logger import logger
 
 
 def get_last_timestamp(session: Session):

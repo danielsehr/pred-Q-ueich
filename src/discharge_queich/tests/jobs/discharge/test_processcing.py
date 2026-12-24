@@ -1,5 +1,6 @@
 import pandas as pd
 import pytest
+
 from discharge_queich.jobs.discharge.processing import (
     hampel_filter,
     prepare_data,

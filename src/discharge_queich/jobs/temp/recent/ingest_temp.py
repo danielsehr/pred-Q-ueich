@@ -1,12 +1,11 @@
 import pandas as pd
 
 from discharge_queich.configs import settings
-from discharge_queich.utils.logger import logger
-
 from discharge_queich.database.db import SessionLocal
 from discharge_queich.database.models import TempStationObservation
 from discharge_queich.jobs.temp.recent.fetch_temp import fetch_temp
 from discharge_queich.jobs.temp.recent.process_temp import build_mean_temp_timeseries
+from discharge_queich.utils.logger import logger
 
 temp_settings = settings.ingestion.temp_recent
 

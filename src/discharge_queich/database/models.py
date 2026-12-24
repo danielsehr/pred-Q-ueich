@@ -1,7 +1,7 @@
-from sqlalchemy import Column, Integer, Float, String, DateTime, UniqueConstraint
-from sqlalchemy.orm import Mapped, mapped_column
-from pandas import Timestamp
 from datetime import datetime
+
+from sqlalchemy import DateTime, Float, Integer, String, UniqueConstraint
+from sqlalchemy.orm import Mapped, mapped_column
 
 from discharge_queich.database.db import Base
 

@@ -2,12 +2,10 @@ from pathlib import Path
 
 from discharge_queich.configs import settings
 from discharge_queich.database.queries.dashboard import load_discharge_data
-
-from discharge_queich.model.features import create_training_features
-from discharge_queich.model.dataset import TimeSeriesDataset
 from discharge_queich.model.build_model import model
+from discharge_queich.model.dataset import TimeSeriesDataset
 from discharge_queich.model.evaluation import evaluate_model
-
+from discharge_queich.model.features import create_training_features
 
 # Eval dir
 eval_dir = Path("model/evaluation")

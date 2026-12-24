@@ -1,16 +1,12 @@
 from pathlib import Path
 
-import pandas as pd
-import geopandas as gpd
-
-import matplotlib.pyplot as plt
 import contextily as ctx
-
-from typing import Literal
+import geopandas as gpd
+import matplotlib.pyplot as plt
+import pandas as pd
 
 from discharge_queich.configs import settings
 from discharge_queich.utils.logger import logger
-
 
 temp_settings = settings.ingestion.temp
 
@@ -77,7 +73,7 @@ def write_stations_to_py(
                 f.write(f"STATIONS = {list(stations_id)}")
                 logger.info("Wrote %s stations in file", len(stations_id))
 
-        except Exception:
+        except OSError:
             logger.exception("Failed to write stations config py")
 
 
@@ -88,7 +84,7 @@ def plot_stations(
     catchment_web = catchment.to_crs(3857)
     stations_web = stations.to_crs(3857)
 
-    fig, ax = plt.subplots(figsize=(12, 12))
+    _fig, ax = plt.subplots(figsize=(12, 12))
 
     catchment_web.boundary.plot(ax=ax, linewidth=2)
     stations_web.plot(ax=ax, markersize=20)

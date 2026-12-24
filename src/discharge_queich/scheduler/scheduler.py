@@ -1,9 +1,9 @@
 from apscheduler.schedulers.blocking import BlockingScheduler
 
 from discharge_queich.configs import settings
-from discharge_queich.utils.logger import logger
 from discharge_queich.database.init_db import initiate_database
 from discharge_queich.scheduler.registry import JOB_REGISTRY
+from discharge_queich.utils.logger import logger
 
 
 def run_initial_ingestion():

@@ -1,11 +1,10 @@
-from pathlib import Path
-import shutil
 import tarfile
+from pathlib import Path
+
 import pandas as pd
 
 from discharge_queich.configs import settings
 from discharge_queich.utils.logger import logger
-
 
 radolan_settings = settings.ingestion.radolan
 

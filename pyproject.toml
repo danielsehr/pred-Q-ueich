@@ -40,6 +40,9 @@ dependencies = [
 [tool.setuptools]
 package-dir = {"" = "src"}
 
+[tool.ruff]
+extend-exclude = ["*.ipynb"]
+
 [dependency-groups]
 dev = [
     "pytest-mock>=3.17.0",

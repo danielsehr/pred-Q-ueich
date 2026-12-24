@@ -1,19 +1,14 @@
 import pandas as pd
-
 from sqlalchemy import select
-from sqlalchemy.exc import SQLAlchemyError
 
 from discharge_queich.configs import settings
-
-from discharge_queich.utils.logger import logger
 from discharge_queich.database.db import SessionLocal
-
 from discharge_queich.database.models import (
     Discharge,
-    Inference,
     IconPrecipForecast,
-    RadolanPrecipObservation,
+    Inference,
     RadolanPrecipHourlyObservation,
+    RadolanPrecipObservation,
     TempStationObservation,
 )
 

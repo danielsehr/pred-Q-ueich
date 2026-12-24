@@ -1,8 +1,9 @@
 import json
 from pathlib import Path
+
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
 from sklearn.metrics import mean_squared_error
 
 
@@ -18,7 +19,7 @@ def evaluate_model(
     print(f"RMSE: {rmse:.3f}")
 
     # --- Plot Observed v.s Predicted ---
-    fig, ax = plt.subplots(figsize=(20, 8))
+    _fig, ax = plt.subplots(figsize=(20, 8))
 
     ax.plot(dataset[1].index, dataset[1], label="Observed")
     ax.plot(dataset[1].index, pred, label="Predicted", alpha=0.6)
@@ -49,7 +50,7 @@ def evaluate_model(
         runs = [p for p in Path(save_dir).glob("*/")]
 
         if len(runs) > 0:
-            last_run = sorted(runs)[-1]
+            last_run = max(runs)
             last_run_id = str(last_run).split("_")[1]
             new_run_id = int(last_run_id) + 1
 

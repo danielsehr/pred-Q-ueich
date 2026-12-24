@@ -1,7 +1,6 @@
-from sqlalchemy.orm import Session
 import pandas as pd
+from sqlalchemy.orm import Session
 
-from discharge_queich.utils.logger import logger
 from discharge_queich.database.db import SessionLocal
 from discharge_queich.database.models import Inference
 from discharge_queich.database.queries.dashboard import (
@@ -10,6 +9,7 @@ from discharge_queich.database.queries.dashboard import (
 )
 from discharge_queich.model.features import create_inference_features
 from discharge_queich.model.inference import run_inference
+from discharge_queich.utils.logger import logger
 
 
 def write_to_db(df: pd.DataFrame) -> None:

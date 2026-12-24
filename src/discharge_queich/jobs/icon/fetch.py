@@ -1,16 +1,13 @@
-from dataclasses import dataclass
 
-from tqdm import tqdm
 from pathlib import Path
 from urllib.parse import urljoin
+
+import pandas as pd
 import requests
 from bs4 import BeautifulSoup, Tag
-import pandas as pd
 
 from discharge_queich.configs import settings
 from discharge_queich.utils.logger import logger
-
-from discharge_queich.jobs.icon.dataclasses import IconDownloadFiles
 
 icon_settings = settings.ingestion.icon
 
@@ -37,7 +34,7 @@ def fetch_remote_metadata(url: str | Path) -> pd.DataFrame:
         response = requests.get(str(url), timeout=30)
         response.raise_for_status()
 
-    except requests.RequestException as e:
+    except requests.RequestException:
         logger.exception("[ICON PRECIP FORECAST] Fail in request metadata from %s", url)
         raise
 
@@ -101,8 +98,7 @@ def download_icon_file(root_url: str, file_name: str, output_dir: str | Path) ->
             r.raise_for_status()
 
             with open(output_path, "wb") as f:
-                for chunk in r.iter_content(chunk_size=8192):
-                    f.write(chunk)
+                f.writelines(r.iter_content(chunk_size=8192))
 
         logger.info("[ICON PRECIP FORECAST] Saved %s to %s", file_name, output_path)
 

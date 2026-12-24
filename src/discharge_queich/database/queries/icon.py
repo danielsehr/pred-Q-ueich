@@ -1,13 +1,12 @@
 from dataclasses import dataclass
+
 import pandas as pd
-
-from sqlalchemy import select, func
+from sqlalchemy import func, select
 from sqlalchemy.dialects.sqlite import insert
-
-from discharge_queich.utils.logger import logger
 
 from discharge_queich.database.db import SessionLocal
 from discharge_queich.database.models import IconPrecipForecastAllruns
+from discharge_queich.utils.logger import logger
 
 
 def get_latest_runtime() -> pd.Timestamp | None:

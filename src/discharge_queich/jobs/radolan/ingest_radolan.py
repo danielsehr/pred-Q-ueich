@@ -1,18 +1,14 @@
 import pandas as pd
-
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from discharge_queich.configs import settings
-from discharge_queich.utils.logger import logger
-
 from discharge_queich.database.db import SessionLocal
 from discharge_queich.database.models import RadolanPrecipObservation
-
-from discharge_queich.jobs.radolan.fetch_radolan import fetch_radolan
 from discharge_queich.jobs.radolan.decompress_radolan import decompress_tar_dir
+from discharge_queich.jobs.radolan.fetch_radolan import fetch_radolan
 from discharge_queich.jobs.radolan.process_radolan import build_precip_timeseries
-
+from discharge_queich.utils.logger import logger
 
 radolan_settings = settings.ingestion.radolan
 

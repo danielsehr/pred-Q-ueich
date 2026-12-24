@@ -1,13 +1,12 @@
 from dataclasses import dataclass
+
 import pandas as pd
-
-from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.dialects.sqlite import insert
 
-from discharge_queich.utils.logger import logger
 from discharge_queich.database.db import SessionLocal
 from discharge_queich.database.models import RadolanPrecipHourlyObservation
+from discharge_queich.utils.logger import logger
 
 
 @dataclass

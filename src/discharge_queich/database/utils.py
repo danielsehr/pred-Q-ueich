@@ -1,4 +1,4 @@
-from sqlalchemy import inspect, text, Engine
+from sqlalchemy import Engine, inspect, text
 
 from discharge_queich.database.db import engine
 

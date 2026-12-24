@@ -9,20 +9,19 @@ from discharge_queich.dashboard.plotting.precipitation import (
     add_precip_obs_traces,
     add_precip_pred_traces,
 )
-from discharge_queich.dashboard.plotting.utils import add_empty_bars
 
 
 def configure_layout(fig: Figure) -> Figure:
 
     fig.update_layout(
-        title=dict(
-            text="Queich Discharge Forecast",
-            x=0.5,
-            xanchor="center",
-            font=dict(size=30),
-        ),
+        title={
+            "text": "Queich Discharge Forecast",
+            "x": 0.5,
+            "xanchor": "center",
+            "font": {"size": 30},
+        },
         xaxis_title="Time",
-        legend=dict(orientation="h"),
+        legend={"orientation": "h"},
         hovermode="x unified",
         dragmode="pan",
         template="plotly_white",
