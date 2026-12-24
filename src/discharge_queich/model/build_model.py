@@ -11,5 +11,5 @@ model = XGBRegressor(
     # colsample_bytree=0.8,
     objective=hparams.objective,
     random_state=hparams.random_state,
-    early_stopping_rounds=hparams.early_stopping_rounds
+    early_stopping_rounds=hparams.early_stopping_rounds,
 )

@@ -19,4 +19,4 @@ class IconDownloadFiles:
     output_dir: str | Path
     remote_metadata: pd.DataFrame | None
     local_filename: set[str] | set[Path] | None
-    missing_files: pd.DataFrame| None
+    missing_files: pd.DataFrame | None

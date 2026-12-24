@@ -10,8 +10,8 @@ class XGBoostSettings(BaseSettings):
     objective: str = "reg:squarederror"
     random_state: int = 42
     early_stopping_rounds: int = 150
-    
-    
+
+
 class FeatureEngineeringSettings(BaseSettings):
     shift_vars: list[str] = [
         "discharge",
@@ -22,24 +22,16 @@ class FeatureEngineeringSettings(BaseSettings):
         "precip_mean",
     ]
 
-    shift_lags: list[int] = [
-        1, 2, 3, 4, 8, 12, 24, 48
-    ]
+    shift_lags: list[int] = [1, 2, 3, 4, 8, 12, 24, 48]
 
-    delays: list[int] = [
-        1, 2, 3, 4, 8, 12, 24, 48
-    ]
+    delays: list[int] = [1, 2, 3, 4, 8, 12, 24, 48]
 
-    sum_lags: list[int] = [
-        1, 2, 3, 4, 8, 12, 24, 48
-    ]
+    sum_lags: list[int] = [1, 2, 3, 4, 8, 12, 24, 48]
 
 
 class InferenceSettings(BaseSettings):
     steps: int = 1
-    model_path: Path = Path(
-        "models/xgb_model_discharge_precip_hampel_ewm.json"
-    )
+    model_path: Path = Path("models/xgb_model_discharge_precip_hampel_ewm.json")
 
 
 class ModelSettings(BaseSettings):

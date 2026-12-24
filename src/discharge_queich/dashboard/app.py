@@ -20,16 +20,11 @@ st_autorefresh(
 
 data = fetch_dashboard_data()
 
-datasets = prepare_datasets(
-    data=data,
-    days=settings.dashboard.default_dashboard_days
-    )
+datasets = prepare_datasets(data=data, days=settings.dashboard.default_dashboard_days)
 
 fig = create_dashboard_layout(data=datasets)
 
 
-config = {
-    "scrollZoom": True
-}
+config = {"scrollZoom": True}
 
 st.plotly_chart(fig, width="stretch", config=config)

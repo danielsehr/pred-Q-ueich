@@ -1,5 +1,6 @@
 import pandas as pd
 
+
 class TimeSeriesDataset:
     def __init__(self, data: pd.DataFrame):
         self.df = data
@@ -27,32 +28,30 @@ class TimeSeriesDataset:
 
         return df_train, df_val, df_test
 
-
     def prepare_dataset(
         self,
         df: pd.DataFrame,
         skipcols: list[str],
-        ) -> tuple[pd.DataFrame, pd.Series]:
-        
+    ) -> tuple[pd.DataFrame, pd.Series]:
+
         X_data = df.drop(columns=skipcols)
         y_data = df["target"]
 
         return X_data, y_data
 
-
     def create_datasets(
         self,
         skipcols: list[str] | None = None,
-        ) -> tuple[
-            tuple[pd.DataFrame, pd.Series],
-            tuple[pd.DataFrame, pd.Series],
-            tuple[pd.DataFrame, pd.Series],
-            ]:
-            
+    ) -> tuple[
+        tuple[pd.DataFrame, pd.Series],
+        tuple[pd.DataFrame, pd.Series],
+        tuple[pd.DataFrame, pd.Series],
+    ]:
+
         if skipcols is None:
             skipcols = ["target"]
 
-        df_train, df_val, df_test =  self.split_data()
+        df_train, df_val, df_test = self.split_data()
 
         train_dataset = self.prepare_dataset(df_train, skipcols)
         val_dataset = self.prepare_dataset(df_val, skipcols)

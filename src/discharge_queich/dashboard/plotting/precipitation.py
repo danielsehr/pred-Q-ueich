@@ -8,10 +8,10 @@ from discharge_queich.dashboard.plotting.utils import add_empty_bars
 def add_precip_obs_traces(
     fig: Figure,
     precip_obs: pd.DataFrame,
-    ) -> Figure:
-    
+) -> Figure:
+
     precip_obs_plot = add_empty_bars(df=precip_obs)
-    
+
     fig.add_trace(
         go.Bar(
             x=precip_obs.index,
@@ -20,25 +20,23 @@ def add_precip_obs_traces(
             name="Observed Precipitation",
             opacity=0.7,
             hovertemplate=(
-                "Time: %{x}<br>"
-                "Obs. Precipitation: %{customdata} mm"
-                "<extra></extra>"
+                "Time: %{x}<br>Obs. Precipitation: %{customdata} mm<extra></extra>"
             ),
         ),
         row=1,
         col=1,
     )
-    
+
     return fig
-    
-    
+
+
 def add_precip_pred_traces(
     fig,
     precip_pred: pd.DataFrame,
-    ):
-    
+):
+
     precip_pred_plot = add_empty_bars(df=precip_pred)
-    
+
     fig.add_trace(
         go.Bar(
             x=precip_pred.index,
@@ -47,13 +45,11 @@ def add_precip_pred_traces(
             name="Forecast Precipitation",
             opacity=0.7,
             hovertemplate=(
-                "Time: %{x}<br>"
-                "Pred. Precipitation: %{customdata} mm"
-                "<extra></extra>"
+                "Time: %{x}<br>Pred. Precipitation: %{customdata} mm<extra></extra>"
             ),
         ),
         row=1,
         col=1,
     )
-    
+
     return fig

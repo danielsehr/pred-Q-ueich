@@ -11,11 +11,8 @@ from discharge_queich.model.build_model import model
 # Load data
 # df = load_discharge_data()
 df = pd.read_csv(
-    "discharge_siebeldingen_2026-0514.csv",
-    decimal=",", 
-    sep=";", 
-    na_values="-"
-    )
+    "discharge_siebeldingen_2026-0514.csv", decimal=",", sep=";", na_values="-"
+)
 
 df = df.dropna()
 df = df.set_index(keys=["timestamp"])
@@ -26,14 +23,12 @@ df = create_training_features(df, horizon=settings.model.inference.steps)
 # Create dataset
 dataset = TimeSeriesDataset(df)
 
-train_dataset, val_dataset, test_dataset = (
-    dataset.create_datasets()
-)
+train_dataset, val_dataset, test_dataset = dataset.create_datasets()
 
 
 # Fit model
 model.fit(
-    train_dataset[0], 
+    train_dataset[0],
     train_dataset[1],
     eval_set=[(val_dataset[0], val_dataset[1])],
 )

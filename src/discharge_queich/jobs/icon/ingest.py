@@ -1,4 +1,3 @@
-
 import pandas as pd
 
 from sqlalchemy import select
@@ -18,18 +17,17 @@ icon_settings = settings.ingestion.icon
 
 def ingest_icon() -> IngestionResult:
     fetch_icon()
-    
+
     decompress_all_bz2_dirs()
-    
+
     ingestion_result = IngestionResult()
-    
+
     for path in icon_settings.decompressed_dirs:
-        
         df = process_icon(runtime_dir=path)
 
         if df is None:
             continue
-        
+
         ingestion_result += write_to_db(df=df)
-    
+
     return ingestion_result

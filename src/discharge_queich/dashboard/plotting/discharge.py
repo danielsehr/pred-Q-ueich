@@ -6,27 +6,27 @@ import pandas as pd
 def add_discharge_traces(
     fig: Figure,
     discharge: pd.DataFrame,
-    ) -> Figure:
-    
+) -> Figure:
+
     fig.add_trace(
         go.Scatter(
-        x=discharge.index,
-        y=discharge["discharge"],
-        mode="lines+markers",
-        name="Observed Discharge",
+            x=discharge.index,
+            y=discharge["discharge"],
+            mode="lines+markers",
+            name="Observed Discharge",
         ),
-    row=2,
-    col=1,
+        row=2,
+        col=1,
     )
-    
+
     return fig
 
 
 def add_inference_traces(
     fig: Figure,
     inference: pd.DataFrame,
-    ) -> Figure:
-    
+) -> Figure:
+
     fig.add_trace(
         go.Scatter(
             x=inference.index,
@@ -37,7 +37,5 @@ def add_inference_traces(
         row=2,
         col=1,
     )
-    
+
     return fig
-
-

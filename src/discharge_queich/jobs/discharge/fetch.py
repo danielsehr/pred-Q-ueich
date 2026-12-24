@@ -7,6 +7,7 @@ from discharge_queich.utils.logger import logger
 
 discharge_settings = settings.ingestion.discharge
 
+
 def fetch_discharge() -> pd.DataFrame:
     try:
         response = requests.get(

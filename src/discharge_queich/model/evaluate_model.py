@@ -21,9 +21,7 @@ df = create_training_features(df, horizon=settings.model.inference.steps)
 # Create dataset
 dataset = TimeSeriesDataset(df)
 
-train_dataset, val_dataset, test_dataset = (
-    dataset.create_datasets()
-)
+train_dataset, val_dataset, test_dataset = dataset.create_datasets()
 # print(test_dataset[0])
 
 # Predict & evaluate
@@ -33,7 +31,7 @@ y_pred = model.predict(test_dataset[0])
 
 evaluate_model(
     model=model,
-    dataset=test_dataset, 
+    dataset=test_dataset,
     pred=y_pred,
     save_dir=eval_dir,
-    )
+)
