@@ -1,4 +1,4 @@
-from discharge_queich.jobs.discharge.ingest_discharge import main as ingest_discharge
+from discharge_queich.jobs.discharge.ingest import ingest_discharge
 from discharge_queich.jobs.inference.ingest_inference import main as ingest_inference
 
 
