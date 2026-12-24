@@ -39,3 +39,9 @@ dependencies = [
 
 [tool.setuptools]
 package-dir = {"" = "src"}
+
+[dependency-groups]
+dev = [
+    "pytest-mock>=3.17.0",
+    "ruff>=0.17.8",
+]
