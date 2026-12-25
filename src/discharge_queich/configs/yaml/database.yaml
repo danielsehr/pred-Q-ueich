@@ -1,2 +1,2 @@
-database_url: "sqlite:///data/db/queich.db"
+database_url: "sqlite:///data/db/database.db"
 query_timedelta_days: 30
