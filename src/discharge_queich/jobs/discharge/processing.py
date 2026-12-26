@@ -122,7 +122,7 @@ def process_discharge_data(
 ) -> pd.DataFrame:
     df = format_dataframe(df=df)
 
-    df = hampel_filter(df, window_size=5)
+    # df = hampel_filter(df, window_size=5)
 
     # df = df.dropna(subset=["discharge"])
 
