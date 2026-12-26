@@ -4,56 +4,56 @@ import pytest
 
 from discharge_queich.jobs.discharge.processing import (
     format_dataframe,
-    hampel_filter,
+    # hampel_filter,
     interpolate_short_gaps,
     prepare_for_db,
     process_discharge_data,
 )
 
+# Outcommented till hampel filter is used in post-processing step of discharge data
+# class TestHampelFilter:
+#     def test_replaces_outlier_with_rolling_median(self):
+#         df = pd.DataFrame(
+#             {"discharge": [10, 10, 10, 100, 10, 10, 10]}, dtype=np.float64
+#         )
 
-class TestHampelFilter:
-    def test_replaces_outlier_with_rolling_median(self):
-        df = pd.DataFrame(
-            {"discharge": [10, 10, 10, 100, 10, 10, 10]}, dtype=np.float64
-        )
+#         result = hampel_filter(df=df, window_size=5, n_sigma=3)
 
-        result = hampel_filter(df=df, window_size=5, n_sigma=3)
+#         assert result.loc[3, "discharge"] == 10
 
-        assert result.loc[3, "discharge"] == 10
+#     def test_preserves_normal_values(self):
+#         df = pd.DataFrame({"discharge": [10, 11, 10, 12, 11, 10, 11]}, dtype=np.float64)
 
-    def test_preserves_normal_values(self):
-        df = pd.DataFrame({"discharge": [10, 11, 10, 12, 11, 10, 11]}, dtype=np.float64)
+#         result = hampel_filter(df=df, window_size=5, n_sigma=3)
 
-        result = hampel_filter(df=df, window_size=5, n_sigma=3)
+#         pd.testing.assert_frame_equal(result, df)
 
-        pd.testing.assert_frame_equal(result, df)
+#     def test_preserves_missing_values(self):
+#         df = pd.DataFrame(
+#             {"discharge": [10, 11, np.nan, 10, 11, 9, 10, 11]}, dtype=np.float64
+#         )
 
-    def test_preserves_missing_values(self):
-        df = pd.DataFrame(
-            {"discharge": [10, 11, np.nan, 10, 11, 9, 10, 11]}, dtype=np.float64
-        )
+#         result = hampel_filter(df=df, window_size=5, n_sigma=3)
 
-        result = hampel_filter(df=df, window_size=5, n_sigma=3)
+#         assert pd.isna(result.loc[2, "discharge"])
 
-        assert pd.isna(result.loc[2, "discharge"])
+#     def test_handles_constant_series(self):
+#         df = pd.DataFrame({"discharge": [10.0] * 10}, dtype=np.float64)
 
-    def test_handles_constant_series(self):
-        df = pd.DataFrame({"discharge": [10.0] * 10}, dtype=np.float64)
+#         result = hampel_filter(df=df, window_size=5, n_sigma=3)
 
-        result = hampel_filter(df=df, window_size=5, n_sigma=3)
+#         pd.testing.assert_frame_equal(result, df)
 
-        pd.testing.assert_frame_equal(result, df)
+#     def test_does_not_modify_original_dataframe(self):
+#         df = pd.DataFrame(
+#             {"discharge": [10, 10, 10, 100, 10, 10, 10]}, dtype=np.float64
+#         )
 
-    def test_does_not_modify_original_dataframe(self):
-        df = pd.DataFrame(
-            {"discharge": [10, 10, 10, 100, 10, 10, 10]}, dtype=np.float64
-        )
+#         original = df.copy()
 
-        original = df.copy()
+#         hampel_filter(df=df, window_size=5, n_sigma=3)
 
-        hampel_filter(df=df, window_size=5, n_sigma=3)
-
-        pd.testing.assert_frame_equal(df, original)
+#         pd.testing.assert_frame_equal(df, original)
 
 
 class TestInterpolateShortGaps:
@@ -253,7 +253,9 @@ class TestProcessDischargeData:
         assert isinstance(result, pd.DataFrame)
         assert list(result.columns) == ["discharge"]
         assert result.index.is_monotonic_increasing
-        assert result.iloc[4]["discharge"] == 10
+
+        # Outcommented till hampel filter is used in post-processing step of discharge data
+        # assert result.iloc[4]["discharge"] == 10
 
     def test_filters_data_after_last_timestamp(self):
         df = pd.DataFrame(
