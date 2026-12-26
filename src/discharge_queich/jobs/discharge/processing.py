@@ -12,14 +12,16 @@ class DischargeRecord(TypedDict):
     discharge: float
 
 
-def hampel_filter(df: pd.DataFrame, window_size: int = 5, n_sigma: float = 3) -> pd.DataFrame:
+def hampel_filter(
+    df: pd.DataFrame, window_size: int = 5, n_sigma: float = 3
+) -> pd.DataFrame:
     """
     Taken from:
     https://github.com/MichaelisTrofficus/hampel_filter/blob/master/src/hampel/extension/hampel.pyx
     """
     series = df["discharge"]
     data = series.to_numpy(dtype=np.float64)
-    
+
     data_len = data.shape[0]
     filtered_data = data.copy()
     half_window = window_size // 2
@@ -28,16 +30,13 @@ def hampel_filter(df: pd.DataFrame, window_size: int = 5, n_sigma: float = 3) ->
     median_absolute_deviations = np.empty(data_len, dtype=np.float64)
     medians = np.empty(data_len, dtype=np.float64)
 
-
     for i in range(half_window, data_len - half_window):
         window = data[i - half_window : i + half_window + 1].copy()
         window_length = len(window)
         median = np.median(window)
-        
 
         for j in range(window_length):
             window[j] = np.abs(window[j] - median)
-
 
         median_absolute_deviation = np.median(window)
         threshold = n_sigma * 1.4826 * median_absolute_deviation
@@ -45,12 +44,12 @@ def hampel_filter(df: pd.DataFrame, window_size: int = 5, n_sigma: float = 3) ->
         median_absolute_deviations[i] = median_absolute_deviation
         medians[i] = median
 
-
         if abs(data[i] - median) > threshold:
             filtered_data[i] = median
 
-    
-    df_filtered = pd.Series(filtered_data, index=series.index, name=series.name).to_frame()
+    df_filtered = pd.Series(
+        filtered_data, index=series.index, name=series.name
+    ).to_frame()
 
     return df_filtered
 
@@ -104,7 +103,6 @@ def format_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     df["abfluss"] = pd.to_numeric(
         df["abfluss"].astype("string").str.replace(",", ".", regex=False),
         errors="coerce",
-        
     )
 
     df = (
