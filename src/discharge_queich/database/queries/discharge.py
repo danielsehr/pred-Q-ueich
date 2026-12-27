@@ -1,19 +1,13 @@
 from dataclasses import dataclass
+from datetime import datetime
+from typing import TypedDict
 
-import pandas as pd
+from sqlalchemy import select
 from sqlalchemy.dialects.sqlite import insert
 from sqlalchemy.orm import Session
 
-from discharge_queich.database.db import SessionLocal
 from discharge_queich.database.models import Discharge
 from discharge_queich.utils.logger import logger
-
-
-def get_last_timestamp(session: Session):
-    result = (
-        session.query(Discharge.timestamp).order_by(Discharge.timestamp.desc()).first()
-    )
-    return result[0] if result else None
 
 
 @dataclass
@@ -25,40 +19,28 @@ class IngestionResult:
         return self.inserted > 0
 
 
-def write_to_db(df: pd.DataFrame | pd.Series) -> IngestionResult:
+class DischargeRecord(TypedDict):
+    timestamp: datetime
+    discharge: float
 
-    with SessionLocal() as session:
-        try:
-            last_timestamp = get_last_timestamp(session)
 
-            if last_timestamp is not None:
-                df = df[df.index > last_timestamp]
+def get_last_timestamp(session: Session) -> datetime | None:
+    stmt = select(Discharge.timestamp).order_by(Discharge.timestamp.desc()).limit(1)
 
-            if df.empty:
-                logger.info("[DISCHARGE] No new data.")
-                return IngestionResult()
+    return session.scalar(stmt)
 
-            records = (
-                df.reset_index()
-                .rename(columns={"index": "timestamp"})
-                .to_dict(orient="records")
-            )
 
-            stmt = insert(Discharge).values(records)
+def write_to_db(session: Session, records: list[DischargeRecord]) -> IngestionResult:
 
-            stmt = stmt.on_conflict_do_update(
-                index_elements=[Discharge.timestamp],
-                set_={Discharge.timestamp: stmt.excluded.discharge},
-            )
+    stmt = insert(Discharge).values(records)
 
-            session.execute(stmt)
-            session.commit()
+    stmt = stmt.on_conflict_do_update(
+        index_elements=[Discharge.timestamp],
+        set_={Discharge.discharge: stmt.excluded.discharge},
+    )
 
-            logger.info("[DISCHARGE] Inserted %s rows.", len(records))
+    result = session.execute(stmt)
 
-            return IngestionResult(inserted=len(records))
+    logger.info("[DISCHARGE] Inserted %s rows.", result.rowcount)
 
-        except Exception:
-            session.rollback()
-            logger.exception("[DISCHARGE] Failed DB ingestion.")
-            raise
+    return IngestionResult(inserted=result.rowcount or 0)
