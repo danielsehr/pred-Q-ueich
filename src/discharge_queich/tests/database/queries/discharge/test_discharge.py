@@ -1,8 +1,13 @@
 from datetime import datetime
+
 from sqlalchemy.orm import Session
 
 from discharge_queich.database.models import Discharge
-from discharge_queich.database.queries.discharge import get_last_timestamp, write_to_db, IngestionResult
+from discharge_queich.database.queries.discharge import (
+    IngestionResult,
+    get_last_timestamp,
+    write_to_db,
+)
 
 
 class TestIngestionResult:
@@ -10,7 +15,6 @@ class TestIngestionResult:
         result = IngestionResult(inserted=0)
 
         assert result.changed is False
-
 
     def test_changed_is_true_when_records_were_affected(self):
         result = IngestionResult(inserted=2)
@@ -24,7 +28,6 @@ class TestGetLastTimestamp:
 
         assert result is None
 
-
     def test_returns_latest_timestamp(self, db_session: Session):
         timestamps = [
             datetime(2026, 1, 1, 0, 0),
@@ -33,9 +36,7 @@ class TestGetLastTimestamp:
         ]
 
         for timestamp in timestamps:
-            db_session.add(
-                Discharge(timestamp=timestamp, discharge=10.0)
-            )
+            db_session.add(Discharge(timestamp=timestamp, discharge=10.0))
 
         db_session.flush()
 
@@ -46,7 +47,7 @@ class TestGetLastTimestamp:
 
 class TestWriteToDb:
     def test_inserts_new_records(self, db_session: Session):
-        
+
         records = [
             {
                 "timestamp": datetime(2026, 1, 1, 0, 0),
@@ -67,13 +68,10 @@ class TestWriteToDb:
 
         assert db_session.query(Discharge).count() == 2
 
-
     def test_updates_existing_records_on_conflict(self, db_session: Session):
         timestamp = datetime(2026, 1, 1, 0, 0)
 
-        db_session.add(
-            Discharge(timestamp=timestamp, discharge=10.0)
-        )
+        db_session.add(Discharge(timestamp=timestamp, discharge=10.0))
         db_session.flush()
 
         records = [
@@ -92,14 +90,11 @@ class TestWriteToDb:
         assert updated_record.discharge == 25.0
         assert db_session.query(Discharge).count() == 1
 
-
     def test_inserts_and_updates_records_in_same_operation(self, db_session: Session):
         existing_timestamp = datetime(2026, 1, 1, 0, 0)
         new_timestamp = datetime(2026, 1, 1, 0, 15)
 
-        db_session.add(
-            Discharge(timestamp=existing_timestamp, discharge=10.0)
-        )
+        db_session.add(Discharge(timestamp=existing_timestamp, discharge=10.0))
         db_session.flush()
 
         records = [
